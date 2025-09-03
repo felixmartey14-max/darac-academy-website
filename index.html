@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Darac Eagle Wings Academy</title>
+  <style>
+    :root {
+      --primary: #6A0DAD; /* Purple */
+      --secondary: #D32F2F; /* Red */
+      --light: #f5f5f5;
+      --dark: #111;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background: var(--light);
+      color: var(--dark);
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: var(--secondary);
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 { margin-bottom: 15px; color: var(--primary); }
+    .news ul { list-style: none; }
+    .news li {
+      padding: 8px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    footer {
+      background: var(--secondary);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    /* Buttons */
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 6px;
+    }
+    #darkModeBtn { background: #444; color: #fff; }
+    #clickBtn { background: var(--secondary); color: #fff; }
+    #toggleImg { background: var(--primary); color: #fff; }
+    textarea {
+      display: block;
+      width: 320px;
+      height: 90px;
+      margin: 12px auto 4px;
+      padding: 8px;
+    }
+    #counter { font-size: 14px; color: #666; }
+    .dark-mode { background: #111; color: #eee; }
+    .dark-mode header,
+    .dark-mode footer,
+    .dark-mode nav { background: #222; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Darac Eagle Wings Academy</h1>
+    <p>“Soaring high with knowledge and wisdom”</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#news">News</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <h2>Welcome</h2>
+    <p>
+      Welcome to Darac Eagle Wings Academy, a place of academic excellence and holistic development. 
+      Our mission is to nurture students with knowledge, discipline, and creativity to soar high like eagles.
+    </p>
+    <button id="clickBtn">Click Me 🎉</button>
+    <button id="toggleImg">Show/Hide Image</button>
+    <button id="darkModeBtn">Toggle Dark Mode 🌙</button>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>
+      Darac Eagle Wings Academy is dedicated to providing quality education in a supportive and inspiring environment. 
+      We focus on both academics and character building, preparing our students to become responsible global citizens.
+    </p>
+  </section>
+
+  <section id="news" class="news">
+    <h2>News & Announcements</h2>
+    <ul>
+      <li>📢 Admissions are open for the 2025/2026 academic year.</li>
+
+      <li>🏫 New library block opening soon.</li>
+    </ul>
+  </section>
+<section id="gallery">
+  <h2>Gallery</h2>
+  <img id="slider" src="school1.jpg" alt="School Image" />
+  <br />
+  <button id="nextImg">Next Image ➡</button>
+</section>
+  
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Location: Accra, Ghana</p>
+    <p>📞 Phone: +233 558494776 / 0547384846</p>
+    <p>✉ Email: info@daracacademy.com</p>
+
+    <h3>Feedback</h3>
+    <textarea id="feedback" placeholder="Write your feedback here..."></textarea>
+    <p id="counter">0/200 characters</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Darac Eagle Wings Academy. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Button click alert
+    document.getElementById("clickBtn").addEventListener("click", function() {
+      alert("Thank you for visiting Darac Eagle Wings Academy!");
+    });
+
+    // Toggle image
+    const img = document.getElementById("slider");
+    document.getElementById("toggleImg").addEventListener("click", function() {
+      img.style.display = img.style.display === "none" ? "block" : "none";
+    });
+
+    // Dark mode toggle
+    document.getElementById("darkModeBtn").addEventListener("click", function() {
+      document.body.classList.toggle("dark-mode");
+    });
+
+    // Gallery slider
+    const images = ["school1.jpg", "school2.jpg", "school3.jpg"];
+    let index = 0;
+    document.getElementById("nextImg").addEventListener("click", function() {
+      index = (index + 1) % images.length;
+      img.src = images[index];
+    });
+
+    // Character counter for feedback
+    const feedback = document.getElementById("feedback");
+    const counter = document.getElementById("counter");
+    feedback.addEventListener("input", function() {
+      counter.textContent = feedback.value.length + "/200 characters";
+    });
+  </script>
+</body>
+</html>
